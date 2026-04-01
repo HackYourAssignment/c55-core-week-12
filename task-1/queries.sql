@@ -45,7 +45,9 @@ WHERE b.title = 'The Dark Tower: The Gunslinger';
 
 -- **Question 8** — Delete the book you added in Question 6. Make sure your query targets only that specific row.
 DELETE FROM books 
-WHERE books.title = 'Fikir Eske Mekabir'; -- or can be handled by using Id number too.
+WHERE books.title = 'Fikir Eske Mekabir'
+  AND books.author_id = 25
+  AND books.published_year = 1968;
 ---
 
 -- ### Bonus questions _(optional)_
