@@ -1,27 +1,86 @@
----- Queries
+-- Question 1: 
+-- List the title and published year of every book
+-- in the 'Science Fiction' genre, ordered by published year (oldest first).
 
--- **Question 1** — List the title and published year of every book in the `'Science Fiction'` genre, ordered by published year (oldest first).
+SELECT * FROM books WHERE genre = 'Science Fiction'
+ORDER BY published_year DESC;
 
--- **Question 2** — Show every book published before 1950. Display the title and year only.
 
--- **Question 3** — Show every book in the database along with its author's full name. Combine `first_name` and `last_name` into a single column called `author`. _(Hint: you will need a JOIN.)_
+-- Question 2:
+-- Show every book published before 1950.
+-- Display the title and year only.
 
--- **Question 4** — List all books written by Stephen King. Show the title and published year, ordered by year. _(Hint: JOIN the two tables and filter on the author's name.)_
+SELECT title, published_year  FROM books WHERE published_year < 1950;
 
--- **Question 5** — Add yourself as a new author. Use your real name, or make one up. Pick any nationality and birth year.
+-- Question 3: 
+-- Show every book in the database along with its author's full name.
+-- Combine first_name and last_name into a single column called author.
 
--- **Question 6** — Add one book for the author you just inserted. It can be a real book or a made-up one.
+SELECT title, a.first_name || ' ' || a.last_name as author
+FROM books b
+INNER JOIN authors a ON b.author_id = a.id;
 
--- **Question 7** — The genre for "The Dark Tower: The Gunslinger" was entered incorrectly as `'Fantasy'`. It should be `'Horror'`. Write an UPDATE to fix it, then verify the change with a SELECT.
+-- Question 4:
+-- List all books written by Stephen King.
+-- Show the title and published year, ordered by year.
 
--- **Question 8** — Delete the book you added in Question 6. Make sure your query targets only that specific row.
+SELECT title, published_year
+FROM books b
+INNER JOIN authors a ON b.author_id = a.id
+WHERE a.last_name = 'King'
+ORDER BY published_year DESC;
 
----
+-- Question 5: 
+-- Add yourself as a new author. Use your real name, or make one up.
+-- Pick any nationality and birth year.
 
--- ### Bonus questions _(optional)_
+INSERT INTO authors 
+(id, first_name, last_name, nationality, birth_year)
+VALUES (25, 'Jawad', 'Al Bdiwi', 'Syrian', '1994');
 
--- These cover topics slightly beyond the core material. Have a go if you finish early.
+-- ALTERNATIVE SYNTAX
+-- INSERT INTO authors
+-- SELECT
+-- 25 AS id
+-- , 'Jawad' AS first_name
+-- , 'Al Bdiwi' AS last_name
+-- , 'Syrian' AS nationality
+-- , 1994 AS birth_year;
 
--- **Bonus A** — How many books are there per genre? Show the genre name and the count, ordered from most to fewest books.
+-- Question 6:
+-- Add one book for the author you just inserted.
+-- It can be a real book or a made-up one.
 
--- **Bonus B** — Find any authors in the database who have no books at all. _(Hint: you will need a LEFT JOIN and check for NULL.)
+INSERT INTO books
+(id, title, published_year genre, author_id)
+VALUES (101, 'SQL for Beginners', 2026, 'Non-fiction', 25);
+
+-- ALTERNATIVE SYNTAX
+-- INSERT INTO books
+-- SELECT
+-- 101 AS id
+-- , 'SQL for Beginners' AS title
+-- , 2026 AS published_year
+-- 'Non-fiction' AS genre
+-- 25 AS author_id
+
+-- QUESTION 7:
+-- The genre for "The Dark Tower: The Gunslinger" was entered incorrectly as 'Fantasy'.
+-- It should be 'Horror'. Write an UPDATE to fix it,
+-- then verify the change with a SELECT.
+
+UPDATE books
+SET genre = 'Horror'
+WHERE title = 'The Dark Tower: The Gunslinger';
+
+SELECT title, genre
+FROM books
+WHERE title = 'The Dark Tower: The Gunslinger';
+
+
+-- Question 8:
+-- Delete the book you added in Question 6.
+-- Make sure your query targets only that specific row.
+
+DELETE * FROM books
+WHERE id = 101;
