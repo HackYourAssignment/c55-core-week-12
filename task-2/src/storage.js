@@ -2,11 +2,11 @@
 // This file handles all reading and writing of data.
 // Currently it uses a JSON file on disk.
 // In the assignment you will replace each function here with a SQLite query.
-
+import Database from 'better-sqlite3';
 import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-
+const db = new Database(join(__dirname, '../flashcards.db'));
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_FILE = join(__dirname, '../data/data.json');
 
