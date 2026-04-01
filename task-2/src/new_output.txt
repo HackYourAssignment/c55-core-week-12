@@ -1,0 +1,32 @@
+=== Flashcard App ===
+
+All decks:
+  [1] JavaScript Basics — Core JavaScript concepts
+  [2] SQL Fundamentals — Writing database queries
+  [3] HTML & CSS — Building web pages
+
+Looking up deck 2:
+  Found: SQL Fundamentals
+
+Cards in "JavaScript Basics" (deck 1):
+  [1] ✓ learned  Q: What is a variable?
+  [2] ○ not yet  Q: What does `const` mean?
+  [3] ✓ learned  Q: What is an array?
+  [4] ○ not yet  Q: What does `===` do?
+
+Adding a new deck...
+  Created: [4] Git & GitHub
+
+Adding a card to the new deck...
+  Created card [11]: "What is a commit?"
+
+Marking card 1 as learned...
+  Card 1 learned status is now: 1
+
+Deleting card 11...
+  Deleted: true
+
+Deleting deck 4...
+  Deleted: true
+
+=== Done ===

@@ -1,10 +1,19 @@
 ---- Queries
 
+
 -- **Question 1** — List the title and published year of every book in the `'Science Fiction'` genre, ordered by published year (oldest first).
+SELECT title, published_year
+FROM books
+WHERE genre = 'Science Fiction'
+ORDER BY published_year ASC;
 
 -- **Question 2** — Show every book published before 1950. Display the title and year only.
+SELECT title, published_year
+FROM books
+WHERE published_year < 1950
 
 -- **Question 3** — Show every book in the database along with its author's full name. Combine `first_name` and `last_name` into a single column called `author`. _(Hint: you will need a JOIN.)_
+
 
 -- **Question 4** — List all books written by Stephen King. Show the title and published year, ordered by year. _(Hint: JOIN the two tables and filter on the author's name.)_
 
