@@ -76,9 +76,11 @@ export function markCardLearned(cardId) {
 
   if (result.changes === 0) return null;
 
-  return db
+  const updatedCard = db
     .prepare(`SELECT * FROM cards WHERE id = ?`)
     .get(cardId);
+  updatedCard.learned = true
+  return updatedCard
 }
 
 export function deleteCard(cardId) {
